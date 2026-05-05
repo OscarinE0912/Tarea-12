@@ -1,0 +1,26 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up()
+    {
+        Schema::create('movies', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->enum('classification', ['drama','action','suspense','comedy','sci-fi','horror','romance','animation','documentary','other']);
+            $table->date('release_date');
+            $table->text('review');
+            $table->unsignedInteger('season')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down()
+    {
+        Schema::dropIfExists('movies');
+    }
+};
